@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+.title { position:absolute; left:96px; top:96px; font-family:Display; font-size:96px; color:var(--accent); text-shadow:5px 5px 0 var(--secondary); letter-spacing:2px; }
+.where { position:absolute; left:100px; top:210px; font-size:26px; color:var(--muted); }
+.ai { position:absolute; right:96px; top:96px; width:620px; padding:28px 32px; }
+.ai .who { display:flex; align-items:center; gap:16px; margin-bottom:12px; }
+.ai .eye { width:48px; height:48px; border-radius:50%; background:radial-gradient(circle at 50% 50%, #FF5C8A 0 30%, #10002B 32% 48%, #FF5C8A 50%); box-shadow:0 0 16px #FF5C8A; }
+.ai .name { font-family:UIB; font-size:26px; }
+.ai p { font-family:UIR; font-size:26px; line-height:1.4; }
+.todo { position:absolute; right:96px; top:420px; width:620px; padding:28px 32px; }
+.todo li { list-style:none; font-family:UIR; font-size:26px; padding:8px 0; display:flex; gap:16px; }
+.todo li .box { width:26px; height:26px; border:2px solid var(--muted); border-radius:6px; margin-top:6px; flex:none; }
+.todo li.done { color:var(--muted); text-decoration:line-through; }
+.todo li.done .box { background:var(--success); border-color:var(--success); }
+</style></head><body>
+<div class="scene"></div><div class="dim"></div><div class="shade"></div>
+<div class="title">Paused</div>
+<div class="where">Port Perihelion · Frozen Dock</div>
+<div class="menu" style="top:330px">
+  <div class="btn hero focus">Resume</div>
+  <div class="btn">Ask MOTHER for a hint</div>
+  <div class="btn">Save</div>
+  <div class="btn">Load</div>
+  <div class="gap"></div>
+  <div class="btn">Settings</div>
+  <div class="gap"></div>
+  <div class="btn quit">Quit to Title</div>
+</div>
+<div class="panel ai">
+  <div class="who"><div class="eye"></div><div><div class="name">M.O.T.H.E.R.</div><div class="label" style="font-size:22px;letter-spacing:2px">Ship AI · hint 1 of 3</div></div></div>
+  <p>"The vending machine wants an insult. You have been insulting me for six hours. I'm sure you'll think of something."</p>
+</div>
+<div class="panel todo">
+  <h3 class="label" style="margin-bottom:8px">To-do</h3>
+  <ul>
+    <li class="done"><span class="box"></span>Dock without hitting the dock</li>
+    <li class="done"><span class="box"></span>Thaw out Gordon (the head in the jar)</li>
+    <li class="done"><span class="box"></span>Learn three vending machine insults</li>
+    <li><span class="box"></span>Get the scurvy cure out of the machine</li>
+    <li><span class="box"></span>Find out who froze the harbormaster</li>
+  </ul>
+</div>
+<div class="prompts"><span><span class="k a">A</span>Select</span><span><span class="k b">B</span>Resume</span></div>
+</body></html>

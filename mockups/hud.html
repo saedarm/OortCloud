@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+/* hero + sidekick stand-ins */
+.hero { position:absolute; left:900px; top:580px; width:90px; height:230px; }
+.hero .head { width:70px; height:70px; border-radius:50%; background:#f3c7a0; border:4px solid var(--bg); margin-left:10px; position:relative; }
+.hero .hat { position:absolute; left:-6px; top:-26px; width:90px; height:40px; background:var(--bg); border-radius:40px 40px 6px 6px; }
+.hero .body { width:90px; height:110px; background:#9D4EDD; border:4px solid var(--bg); border-radius:18px 18px 6px 6px; margin-top:-6px; }
+.hero .legs { width:70px; height:56px; margin-left:10px; background:#3b2a7a; border:4px solid var(--bg); border-top:none; }
+.jar { position:absolute; left:1010px; top:720px; width:70px; height:90px; border-radius:14px; border:4px solid var(--bg);
+  background:linear-gradient(180deg, rgba(216,243,255,.55), rgba(110,231,183,.45)); }
+.jar::after { content:""; position:absolute; left:14px; top:22px; width:36px; height:40px; border-radius:50%; background:#c9a9c9; border:3px solid var(--bg); }
+.vend { position:absolute; left:700px; top:540px; width:150px; height:270px; border:5px solid var(--bg); border-radius:10px; background:#5A189A; }
+.vend .glass { position:absolute; left:14px; top:18px; width:86px; height:180px; background:rgba(216,243,255,.35); border:3px solid var(--bg); }
+.vend .slot { position:absolute; left:110px; top:60px; width:24px; height:60px; background:#FFD166; border:3px solid var(--bg); }
+.vend.hot { box-shadow:0 0 0 4px var(--accent), 0 0 24px color-mix(in srgb, var(--accent) 60%, transparent); }
+
+/* speech */
+.say { position:absolute; left:700px; top:440px; width:520px; text-align:center; font-family:UIB; font-size:30px; color:#F5EBFF;
+  text-shadow:0 2px 0 var(--bg), 2px 0 0 var(--bg), -2px 0 0 var(--bg), 0 -2px 0 var(--bg), 0 4px 12px rgba(0,0,0,.7); }
+
+/* cursor + hover verbs (Return to Monkey Island style) */
+.cursor { position:absolute; left:760px; top:640px; width:36px; height:36px; }
+.cursor::before, .cursor::after { content:""; position:absolute; background:var(--text); box-shadow:0 0 0 2px var(--bg); }
+.cursor::before { left:16px; top:0; width:4px; height:36px; } .cursor::after { left:0; top:16px; width:36px; height:4px; }
+.verbs { position:absolute; right:1176px; top:600px; padding:14px 20px; display:flex; flex-direction:column; gap:6px; }
+.verbs .v { font-size:26px; display:flex; align-items:center; gap:12px; }
+.mb { width:22px; height:30px; border:2px solid var(--muted); border-radius:11px; position:relative; flex:none; }
+.mb.l::before, .mb.r::before { content:""; position:absolute; top:2px; width:7px; height:11px; background:var(--accent); }
+.mb.l::before { left:2px; border-radius:8px 0 0 0; } .mb.r::before { right:2px; border-radius:0 8px 0 0; }
+.verbs .name { font-family:UIB; font-size:22px; color:var(--accent); letter-spacing:2px; text-transform:uppercase; }
+
+/* corners */
+.todo { left:96px; top:64px; padding:20px 28px; width:560px; }
+.todo .t { font-family:UIB; font-size:26px; margin-top:4px; }
+.chip { position:absolute; top:64px; height:64px; display:flex; align-items:center; gap:12px; padding:0 24px; font-size:24px; }
+.chip .eye { width:28px; height:28px; border-radius:50%; background:radial-gradient(circle, #FF5C8A 0 30%, #10002B 32% 48%, #FF5C8A 50%); box-shadow:0 0 10px #FF5C8A; }
+.inv { left:50%; bottom:64px; transform:translateX(-50%); padding:16px; display:flex; gap:16px; }
+.slot2 { width:96px; height:96px; border-radius:var(--r); background:color-mix(in srgb, var(--bg) 70%, transparent); display:flex; align-items:center; justify-content:center; position:relative; }
+.slot2.held { box-shadow:0 0 0 3px var(--accent); }
+.slot2 svg { width:64px; height:64px; }
+.inv .lbl { position:absolute; left:0; right:0; top:-48px; text-align:center; font-size:22px; color:var(--muted); }
+</style></head><body>
+<div class="scene"></div>
+<div class="vend hot"><div class="glass"></div><div class="slot"></div></div>
+<div class="hero"><div class="head"><div class="hat"></div></div><div class="body"></div><div class="legs"></div></div>
+<div class="jar"></div>
+<div class="say">"Gordon, how do you insult a vending machine?"</div>
+
+<div class="cursor"></div>
+<div class="panel verbs">
+  <div class="name">Insult Vending Machine</div>
+  <div class="v"><span class="mb l"></span>Call it a "glorified fridge"</div>
+  <div class="v"><span class="mb r"></span>Look at its tiny judgmental screen</div>
+</div>
+
+<div class="panel todo"><div class="label">To-do · 3 of 7</div><div class="t">Get the scurvy cure out of the machine</div></div>
+<div class="panel chip" style="right:96px"><span class="eye"></span>Hint<span class="k y" style="margin:0 0 0 4px;width:34px;height:34px;min-width:34px">Y</span></div>
+<div class="panel chip" style="right:280px">Gordon<span class="k x" style="margin:0 0 0 4px;width:34px;height:34px;min-width:34px">X</span></div>
+
+<div class="panel inv">
+  <div class="lbl">Inventory</div>
+  <div class="slot2 held"><svg viewBox="0 0 64 64"><path d="M14 40 q18-30 36-6 l-6 14 q-14-8-30-8z" fill="#FFD166" stroke="#10002B" stroke-width="3"/><circle cx="46" cy="30" r="3" fill="#10002B"/></svg></div>
+  <div class="slot2"><svg viewBox="0 0 64 64"><rect x="18" y="10" width="28" height="44" rx="6" fill="#6EE7B7" stroke="#10002B" stroke-width="3"/><rect x="22" y="18" width="20" height="10" fill="#10002B"/></svg></div>
+  <div class="slot2"><svg viewBox="0 0 64 64"><path d="M20 50 L44 14" stroke="#F5EBFF" stroke-width="8" stroke-linecap="round"/><circle cx="44" cy="14" r="8" fill="#FF5C8A" stroke="#10002B" stroke-width="3"/></svg></div>
+  <div class="slot2"><svg viewBox="0 0 64 64"><path d="M12 32 h40 M32 12 v40" stroke="#C7A6F0" stroke-width="6" stroke-linecap="round"/></svg></div>
+  <div class="slot2"></div><div class="slot2"></div>
+</div>
+</body></html>

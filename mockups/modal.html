@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+.modal { left:50%; top:50%; width:760px; transform:translate(-50%,-50%); padding:48px; }
+.modal h2 { font-family:Display; font-size:64px; color:var(--accent); letter-spacing:2px; text-shadow:4px 4px 0 var(--secondary); }
+.modal p { font-family:UIR; font-size:26px; line-height:1.45; color:var(--text); margin-top:16px; }
+.modal .row { display:flex; justify-content:flex-end; gap:16px; margin-top:40px; }
+.b2 { height:72px; padding:0 32px; display:flex; align-items:center; font-size:30px; border-radius:var(--r); }
+.b2.cancel { background:color-mix(in srgb, var(--secondary) 70%, transparent); transform:scale(1.03); box-shadow:0 0 0 3px var(--accent); }
+.b2.danger { background:var(--danger); color:var(--on-primary); font-family:UIB; }
+</style></head><body>
+<div class="scene"></div><div class="shade"></div>
+<div class="logo"><span class="the">The Malady of the</span><span class="big">Oort Cloud</span></div>
+<div class="dim"></div>
+<div class="panel modal">
+  <h2>Abandon ship?</h2>
+  <p>Anything you haven't saved drifts off into the Oort Cloud forever. So does Gordon, probably. He'll be fine. He's a head.</p>
+  <div class="row"><div class="b2 cancel">Stay Aboard</div><div class="b2 danger">Quit Game</div></div>
+</div>
+<div class="prompts"><span><span class="k a">A</span>Select</span><span><span class="k b">B</span>Stay Aboard</span></div>
+</body></html>

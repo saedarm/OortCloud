@@ -1,0 +1,53 @@
+@font-face { font-family: Display; src: url("../assets/fonts/Bangers-Regular.ttf"); }
+@font-face { font-family: UI; src: url("../assets/fonts/Poppins-Medium.ttf"); }
+@font-face { font-family: UIB; src: url("../assets/fonts/Poppins-Bold.ttf"); }
+@font-face { font-family: UIR; src: url("../assets/fonts/Poppins-Regular.ttf"); }
+:root { /* palette #35 Amethyst Gold */
+  --bg:#10002B; --surface:#240046; --primary:#9D4EDD; --secondary:#5A189A; --accent:#FFD166;
+  --text:#F5EBFF; --muted:#C7A6F0; --danger:#FF5C8A; --success:#6EE7B7; --on-primary:#10002B;
+  --r:12px;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body { width:1920px; height:1080px; overflow:hidden; background:var(--bg); color:var(--text); font-family:UI; position:relative; }
+.scene { position:absolute; inset:0; background:url("scene.svg") center/cover; }
+.shade { position:absolute; inset:0; background:linear-gradient(90deg, color-mix(in srgb, var(--bg) 92%, transparent) 0%, color-mix(in srgb, var(--bg) 72%, transparent) 36%, transparent 60%); }
+.dim { position:absolute; inset:0; background:color-mix(in srgb, var(--bg) 65%, transparent); }
+
+/* logo: comic display face with a hard offset shadow */
+.logo { position:absolute; left:96px; top:80px; font-family:Display; letter-spacing:2px; line-height:.88;
+  color:var(--accent); text-shadow: 6px 6px 0 var(--secondary), 0 0 2px var(--bg); }
+.logo .the { display:block; font-size:56px; color:var(--text); }
+.logo .big { display:block; font-size:136px; }
+.logo small { display:block; font-family:UI; font-size:26px; letter-spacing:4px; color:var(--muted); margin-top:20px; text-shadow:none; }
+
+.menu { position:absolute; left:96px; width:460px; }
+.btn { height:64px; display:flex; align-items:center; padding:0 32px; font-size:32px; border-radius:var(--r); color:var(--text); position:relative; }
+.btn + .btn { margin-top:8px; }
+.gap { height:32px; }
+.btn.hero { background:var(--primary); color:var(--on-primary); font-family:UIB; height:88px; font-size:36px; }
+.btn.focus { background:color-mix(in srgb, var(--surface) 88%, transparent); transform:translateX(6px) scale(1.03); transform-origin:left;
+  box-shadow: 0 0 0 3px var(--accent), 0 8px 32px rgba(0,0,0,.45); }
+.btn.hero.focus { background:var(--primary); }
+.btn .sub { margin-left:auto; font-family:UIR; font-size:22px; color:var(--muted); }
+.btn.quit { color:var(--muted); }
+
+/* signature detail: a little comet whose icy tail points at the focused item */
+.btn.focus::before { content:""; position:absolute; left:-64px; top:50%; width:56px; height:6px; margin-top:-3px;
+  border-radius:3px; background:linear-gradient(90deg, transparent, color-mix(in srgb, #d8f3ff 70%, transparent)); }
+.btn.focus::after { content:""; position:absolute; left:-20px; top:50%; width:16px; height:16px; margin-top:-8px; border-radius:50%;
+  background:#d8f3ff; box-shadow:0 0 12px #d8f3ff, 0 0 0 3px var(--bg); }
+
+.panel { position:absolute; border-radius:var(--r); background:color-mix(in srgb, var(--surface) 95%, transparent);
+  border-top:1px solid rgba(255,255,255,.08); box-shadow:0 8px 40px rgba(0,0,0,.45); }
+.card { padding:28px 32px; }
+.card h3, .label { font-size:22px; letter-spacing:4px; color:var(--muted); text-transform:uppercase; font-family:UI; }
+.card .big { font-family:UIB; font-size:36px; margin:8px 0 4px; }
+.card p { font-family:UIR; font-size:24px; color:var(--muted); }
+.barw { height:10px; border-radius:5px; background:color-mix(in srgb, var(--bg) 70%, transparent); margin-top:16px; overflow:hidden; }
+.barw i { display:block; height:100%; background:var(--accent); }
+
+.prompts { position:absolute; right:96px; bottom:64px; display:flex; gap:40px; font-size:24px; color:var(--muted); align-items:center; }
+.k { display:inline-flex; align-items:center; justify-content:center; min-width:38px; height:38px; border-radius:50%; margin-right:12px; font-family:UIB; font-size:20px; color:#111; padding:0 8px; }
+.k.a { background:#6BCB5B; } .k.b { background:#E8574F; } .k.y { background:#F2C94C; } .k.x { background:#4C8DF2; }
+.k.lb { border-radius:10px; background:var(--muted); }
+.ver { position:absolute; left:96px; bottom:64px; font-family:UIR; font-size:22px; color:var(--muted); opacity:.7; }

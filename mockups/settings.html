@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+.title { position:absolute; left:96px; top:80px; font-family:Display; font-size:80px; color:var(--accent); text-shadow:5px 5px 0 var(--secondary); letter-spacing:2px; }
+.tabs { position:absolute; left:96px; top:200px; display:flex; gap:8px; align-items:center; }
+.tab { height:56px; padding:0 28px; display:flex; align-items:center; font-size:28px; color:var(--muted); border-radius:var(--r); }
+.tab.on { color:var(--text); background:color-mix(in srgb, var(--surface) 90%, transparent); box-shadow: inset 0 -4px 0 var(--primary); }
+.list { position:absolute; left:96px; top:296px; width:1100px; padding:16px 0; }
+.row { height:72px; display:flex; align-items:center; padding:0 32px; font-size:28px; border-radius:var(--r); position:relative; }
+.row + .row { margin-top:8px; }
+.row .ctl { margin-left:auto; display:flex; align-items:center; gap:16px; font-size:26px; }
+.row.focus { background:color-mix(in srgb, var(--secondary) 55%, transparent); box-shadow:0 0 0 3px var(--accent); transform:translateX(6px); }
+.row.focus::before { content:""; position:absolute; left:-64px; top:50%; width:56px; height:6px; margin-top:-3px; border-radius:3px; background:linear-gradient(90deg, transparent, color-mix(in srgb, #d8f3ff 70%, transparent)); }
+.row.focus::after { content:""; position:absolute; left:-20px; top:50%; width:16px; height:16px; margin-top:-8px; border-radius:50%; background:#d8f3ff; box-shadow:0 0 12px #d8f3ff, 0 0 0 3px var(--bg); }
+.step { display:flex; align-items:center; gap:16px; }
+.step .arr { color:var(--accent); font-family:UIB; }
+.step .val { min-width:280px; text-align:center; font-family:UIB; }
+.pill { width:72px; height:40px; border-radius:20px; background:color-mix(in srgb, var(--muted) 30%, transparent); position:relative; }
+.pill i { position:absolute; top:4px; left:4px; width:32px; height:32px; border-radius:50%; background:var(--muted); }
+.pill.on { background:var(--success); } .pill.on i { left:36px; background:var(--bg); }
+.slide { width:300px; height:10px; border-radius:5px; background:color-mix(in srgb, var(--bg) 70%, transparent); position:relative; }
+.slide i { position:absolute; left:0; top:0; height:100%; border-radius:5px; background:var(--primary); }
+.slide b { position:absolute; top:-9px; width:28px; height:28px; border-radius:50%; background:var(--text); }
+.help { position:absolute; left:96px; bottom:128px; width:1100px; padding:24px 32px; font-family:UIR; font-size:26px; color:var(--muted); }
+.help b { color:var(--text); font-family:UIB; font-weight:normal; }
+</style></head><body>
+<div class="scene"></div><div class="dim"></div><div class="shade" style="background:linear-gradient(90deg, color-mix(in srgb, var(--bg) 94%, transparent) 0%, color-mix(in srgb, var(--bg) 80%, transparent) 55%, transparent 80%)"></div>
+<div class="title">Settings</div>
+<div class="tabs">
+  <span class="k lb">LB</span>
+  <div class="tab on">Game</div><div class="tab">Video</div><div class="tab">Audio</div><div class="tab">Controls</div><div class="tab">Accessibility</div>
+  <span class="k lb" style="margin-left:8px">RB</span>
+</div>
+<div class="list">
+  <div class="row focus">Difficulty<div class="ctl step"><span class="arr">‹</span><span class="val">Mega-Malady</span><span class="arr">›</span></div></div>
+  <div class="row">Text speed<div class="ctl"><div class="slide"><i style="width:60%"></i><b style="left:166px"></b></div><span style="min-width:72px;text-align:right">60%</span></div></div>
+  <div class="row">Subtitles<div class="ctl"><div class="pill on"><i></i></div></div></div>
+  <div class="row">Highlight everything you can click (Tab)<div class="ctl"><div class="pill"><i></i></div></div></div>
+  <div class="row">Death jokes, then free rewind<div class="ctl"><div class="pill on"><i></i></div></div></div>
+  <div class="row">Reduce motion<div class="ctl"><div class="pill"><i></i></div></div></div>
+</div>
+<div class="panel help"><b>Mega-Malady:</b> more puzzles, longer solutions, and MOTHER is less helpful. Casual skips some steps. You can switch any time.</div>
+<div class="prompts"><span><span class="k a">A</span>Change</span><span><span class="k y">Y</span>Reset tab</span><span><span class="k b">B</span>Back</span></div>
+</body></html>
